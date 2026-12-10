@@ -86,3 +86,47 @@ function createtable(arr){
     student.innerHTML=result;
 }
 createtable(stdsArr);
+
+// Edit
+function onEdit(ele){
+    let Edit_Id=ele.getAttribute("data-id")
+    console.log(Edit_Id)
+    let Edit_Obj=stdsArr.find(e=>e.stdId == Edit_Id)
+    console.log(Edit_Obj)
+    fnameControl.value=Edit_Obj.fname,
+    lnameControl.value=Edit_Obj.lname,
+    emailControl.value=Edit_Obj.email,
+    contactControl.value=Edit_Obj.contact,
+    bloodgroupControl.value=Edit_Obj.bloodGroup
+    submitbtn.classList.add('d-none')
+    updatebtn.classList.remove('d-none')
+    stdform.setAttribute('edit-id',Edit_Id)
+    // console.log(stu)
+}
+
+// update
+function onupdate(){
+    let update_Id=stdform.getAttribute('edit-id')
+    console.log(update_Id)
+    let updated_Obj={
+         fname:fnameControl.value,
+        lname:lnameControl.value,
+        email:emailControl.value,
+        contact:contactControl.value,
+        bloodGroup:bloodgroupControl.value
+
+    }
+    console.log(updated_Obj)
+    let getIndex=stdsArr.findIndex(e=>e.stdId == update_Id)
+    console.log(getIndex)
+    stdsArr[getIndex]=updated_Obj
+    stdform.reset()
+    submitbtn.classList.remove('d-none')
+    updatebtn.classList.add('d-none')
+    stdform.removeAttribute('edit-id')
+    createtable(stdsArr)
+
+    
+
+}
+updatebtn.addEventListener('click',onupdate)
