@@ -86,3 +86,22 @@ function createtable(arr){
     student.innerHTML=result;
 }
 createtable(stdsArr);
+
+// ADD FUNCTIONALITY
+  
+function onstdAdd(eve){
+  eve.preventDefault();
+
+  let stdObj = {
+    fname:fnameControl.value,
+    lname:lnameControl.value,
+    email:emailControl.value,
+    contact:contactControl.value,
+    bloodGroup:bloodgroupControl.value,
+    stdId:crypto.randomUUID()
+  }
+  console.log(stdObj)
+  stdsArr.push(stdObj)
+  createtable(stdsArr)
+  stdform.reset();
+}
