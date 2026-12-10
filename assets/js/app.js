@@ -105,3 +105,4 @@ function onstdAdd(eve){
   createtable(stdsArr)
   stdform.reset();
 }
+stdform.addEventListener('submit',onstdAdd) 
