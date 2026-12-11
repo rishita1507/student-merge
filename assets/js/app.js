@@ -149,3 +149,18 @@ function onstdAdd(eve){
   stdform.reset();
 }
 stdform.addEventListener('submit',onstdAdd) 
+//remove functionallity
+
+function onRemove(ele){
+    let getConfirm = confirm('are you sure?')
+    if (getConfirm){
+        let Remove_ID = ele.dataset.id;
+        let removeIndex=stdsArr.findIndex(t=> t.stdId == Remove_ID)
+        stdsArr.splice(removeIndex,1)
+
+        let li = document.getElementById(Remove_ID)
+        li.remove()
+        createtable(stdsArr);
+    }
+
+}
