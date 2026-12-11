@@ -105,7 +105,7 @@ function onstdAdd(eve){
   createtable(stdsArr)
   stdform.reset();
 //remove functionallity
-
+}
 function onRemove(ele){
     let getConfirm = confirm('are you sure?')
     if (getConfirm){
