@@ -119,5 +119,5 @@ function onRemove(ele){
     }
 
 }
-}
+
 stdform.addEventListener('submit',onstdAdd) 
